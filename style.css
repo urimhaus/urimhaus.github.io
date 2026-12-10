@@ -1,84 +1,252 @@
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#181a18;color:#f4f1e9;font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.75}a{color:inherit;text-decoration:none}img{display:block;width:100%;height:auto}header{position:sticky;top:0;z-index:5;background:#181a18ed;border-bottom:1px solid #ffffff20;backdrop-filter:blur(12px)}nav{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 5%;gap:18px;flex-wrap:wrap}nav div{display:flex;gap:22px;flex-wrap:wrap}nav a:hover,.link:hover{color:#d5ad83}main{max-width:1240px;margin:auto;padding:0 5%}section{padding:80px 0;border-bottom:1px solid #ffffff20;scroll-margin-top:90px}.eyebrow{font-size:12px;letter-spacing:.19em;color:#b8b9ad;text-transform:uppercase}h1,h2,h3,p{margin:0 0 18px}h1{font-family:Georgia,serif;font-size:clamp(44px,7vw,96px);line-height:1.04;font-weight:400;letter-spacing:-.045em}h2{font-family:Georgia,serif;font-size:clamp(32px,4vw,54px);font-weight:400;line-height:1.15}h3{font-size:22px}p{color:#c8c9c1;max-width:760px}.hero{padding:110px 0 85px}.link{display:inline-block;border-bottom:1px solid;padding:8px 0}.cards,.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.card img{aspect-ratio:4/3;object-fit:cover;transition:transform .4s}.card:hover img{transform:scale(1.04)}.frame{overflow:hidden;background:#333}.card h3{margin:14px 0 3px}.tag{font-size:12px;color:#b8b9ad}.panel{border:1px solid #ffffff24;padding:24px}.timeline{display:grid;grid-template-columns:120px 1fr;gap:12px;border-bottom:1px solid #ffffff20;padding:15px 0}.detail{--accent:#d5ad83}.detail .eyebrow{color:var(--accent)}.detail .cover{max-height:680px;object-fit:cover}.detail section{padding:55px 0}.gallery{display:grid;gap:20px}.gallery img{border:1px solid #ffffff20}.gallery a:focus-visible,a:focus-visible{outline:3px solid #d5ad83;outline-offset:4px}footer{padding:35px 5%;max-width:1240px;margin:auto;color:#aaa;font-size:13px}@media(max-width:720px){.cards,.cols{grid-template-columns:1fr}.hero{padding:65px 0}section{padding:50px 0}nav div{gap:12px;font-size:13px}.timeline{grid-template-columns:90px 1fr}}
 
-/* =========================
-   URIMHAUS — Motion Design
-========================= */
+/* URIMHAUS — Base & Cross-browser */
 
-nav a {
-  position: relative;
-  transition: color .3s ease;
+*,*::before,*::after{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
 }
 
-nav a::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: #d5ad83;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .35s ease;
+body{margin:0;background:#181a18;color:#f4f1e9;font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.75}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;max-width:100%;height:auto}
+
+/* Header & Navigation */
+
+header{
+  position:-webkit-sticky;
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:rgba(24,26,24,.929);
+  border-bottom:1px solid rgba(255,255,255,.125);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
 }
 
-nav a:hover::after {
-  transform: scaleX(1);
+nav{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 5%;gap:18px;flex-wrap:wrap}
+nav div{display:flex;gap:22px;flex-wrap:wrap}
+nav a:hover,.link:hover{color:#d5ad83}
+
+/* Layout & Typography */
+
+main{max-width:1240px;margin:auto;padding:0 5%}
+section{padding:80px 0;border-bottom:1px solid rgba(255,255,255,.125);scroll-margin-top:90px}
+.eyebrow{font-size:12px;letter-spacing:.19em;color:#b8b9ad;text-transform:uppercase}
+h1,h2,h3,p{margin:0 0 18px}
+
+h1{
+  font-family:Georgia,serif;
+  font-size:64px;
+  font-size:clamp(44px,7vw,96px);
+  line-height:1.04;
+  font-weight:400;
+  letter-spacing:-.045em;
 }
 
-.card img {
-  transition: transform .85s cubic-bezier(.16,1,.3,1);
+h2{
+  font-family:Georgia,serif;
+  font-size:42px;
+  font-size:clamp(32px,4vw,54px);
+  font-weight:400;
+  line-height:1.15;
 }
 
-.card:hover img {
-  transform: scale(1.07);
+h3{font-size:22px}
+p{color:#c8c9c1;max-width:760px;overflow-wrap:break-word}
+.hero{padding:110px 0 85px}
+.link{display:inline-block;border-bottom:1px solid;padding:8px 0}
+
+/* Project Cards */
+
+.cards,.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card,.panel{min-width:0}
+
+.frame{
+  position:relative;
+  overflow:hidden;
+  background:#333;
 }
 
-.panel {
-  transition:
-    border-color .35s ease,
-    background-color .35s ease;
+.card img{
+  aspect-ratio:4/3;
+  object-fit:cover;
+  -webkit-transition:-webkit-transform .85s cubic-bezier(.16,1,.3,1);
+  transition:transform .85s cubic-bezier(.16,1,.3,1);
 }
 
-.panel:hover {
-  border-color: #d5ad8377;
-  background-color: #ffffff06;
+.card h3{margin:14px 0 3px}
+.tag{font-size:12px;color:#b8b9ad}
+.panel{border:1px solid rgba(255,255,255,.141);padding:24px}
+.timeline{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-bottom:1px solid rgba(255,255,255,.125);padding:15px 0}
+
+/* Image Ratio Fallback */
+
+@supports not (aspect-ratio:4/3){
+  .card .frame{height:0;padding-top:75%}
+  .card .frame img{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
 }
 
-.link {
-  transition:
-    color .3s ease,
-    letter-spacing .3s ease;
+/* Detail Pages */
+
+.detail{--accent:#d5ad83}
+.detail .eyebrow{color:#d5ad83;color:var(--accent)}
+.detail .cover{max-height:680px;object-fit:cover}
+.detail section{padding:55px 0}
+.gallery{display:grid;gap:20px}
+.gallery img{border:1px solid rgba(255,255,255,.125)}
+
+a:focus{
+  outline:3px solid #d5ad83;
+  outline-offset:4px;
 }
 
-.link:hover {
-  letter-spacing: .04em;
+a:focus:not(:focus-visible){outline:none}
+a:focus-visible{outline:3px solid #d5ad83;outline-offset:4px}
+
+footer{padding:35px 5%;max-width:1240px;margin:auto;color:#aaa;font-size:13px}
+
+/* URIMHAUS — Motion Design */
+
+nav a{
+  position:relative;
+  transition:color .3s ease;
 }
 
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: #d5ad83;
-  transform: scaleX(0);
-  transform-origin: left;
-  z-index: 1000;
-  pointer-events: none;
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  width:100%;
+  height:1px;
+  background:#d5ad83;
+  -webkit-transform:scaleX(0);
+  transform:scaleX(0);
+  -webkit-transform-origin:left;
+  transform-origin:left;
+  -webkit-transition:-webkit-transform .35s ease;
+  transition:transform .35s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+.panel{
+  transition:border-color .35s ease,background-color .35s ease;
+}
+
+.link{
+  transition:color .3s ease,letter-spacing .3s ease;
+}
+
+/* Hover-capable devices */
+
+@media (hover:hover) and (pointer:fine){
+
+  nav a:hover::after{
+    -webkit-transform:scaleX(1);
+    transform:scaleX(1);
   }
 
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
+  .card:hover img{
+    -webkit-transform:scale(1.07);
+    transform:scale(1.07);
   }
 
-  .card:hover img {
-    transform: none;
+  .panel:hover{
+    border-color:rgba(213,173,131,.467);
+    background-color:rgba(255,255,255,.024);
+  }
+
+  .link:hover{
+    letter-spacing:.04em;
+  }
+}
+
+/* Keyboard Navigation */
+
+nav a:focus-visible::after{
+  -webkit-transform:scaleX(1);
+  transform:scaleX(1);
+}
+
+/* Scroll Progress */
+
+.scroll-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:#d5ad83;
+  -webkit-transform:scaleX(0);
+  transform:scaleX(0);
+  -webkit-transform-origin:left;
+  transform-origin:left;
+  z-index:1000;
+  pointer-events:none;
+}
+
+/* CSS Grid Fallback */
+
+@supports not (display:grid){
+  .cards,.cols,.gallery,.timeline{
+    display:block;
+  }
+
+  .cards>.card,.cols>.panel,.gallery>*{
+    display:block;
+    margin-bottom:24px;
+  }
+
+  .timeline>span{
+    display:block;
+    margin-bottom:8px;
+  }
+}
+
+/* Responsive Layout */
+
+@media screen and (max-width:720px){
+  .cards,.cols{grid-template-columns:1fr}
+  .hero{padding:65px 0}
+  section{padding:50px 0;scroll-margin-top:120px}
+  nav div{gap:12px;font-size:13px}
+  .timeline{grid-template-columns:90px minmax(0,1fr)}
+  h1{font-size:44px;font-size:clamp(44px,7vw,96px)}
+  h2{font-size:32px;font-size:clamp(32px,4vw,54px)}
+}
+
+@media screen and (max-width:480px){
+  h1{font-size:36px}
+  h2{font-size:30px}
+  .panel{padding:20px}
+  section{scroll-margin-top:150px}
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
+
+  .card:hover img{
+    -webkit-transform:none!important;
+    transform:none!important;
+  }
+
+  .link:hover{
+    letter-spacing:normal;
   }
 }
