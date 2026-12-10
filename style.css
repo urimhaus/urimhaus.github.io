@@ -82,8 +82,6 @@ p{color:#c8c9c1;max-width:760px;overflow-wrap:break-word}
 .panel{border:1px solid rgba(255,255,255,.141);padding:24px}
 .timeline{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-bottom:1px solid rgba(255,255,255,.125);padding:15px 0}
 
-/* Image Ratio Fallback */
-
 @supports not (aspect-ratio:4/3){
   .card .frame{height:0;padding-top:75%}
   .card .frame img{
@@ -115,7 +113,7 @@ a:focus-visible{outline:3px solid #d5ad83;outline-offset:4px}
 
 footer{padding:35px 5%;max-width:1240px;margin:auto;color:#aaa;font-size:13px}
 
-/* URIMHAUS — Motion Design */
+/* Existing Motion Design */
 
 nav a{
   position:relative;
@@ -146,8 +144,6 @@ nav a::after{
   transition:color .3s ease,letter-spacing .3s ease;
 }
 
-/* Hover-capable devices */
-
 @media (hover:hover) and (pointer:fine){
 
   nav a:hover::after{
@@ -169,8 +165,6 @@ nav a::after{
     letter-spacing:.04em;
   }
 }
-
-/* Keyboard Navigation */
 
 nav a:focus-visible::after{
   -webkit-transform:scaleX(1);
@@ -194,9 +188,79 @@ nav a:focus-visible::after{
   pointer-events:none;
 }
 
+/* =========================
+   BRAND INTRO
+========================= */
+
+.brand-intro{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  left:0;
+  z-index:9999;
+  background:#181a18;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.brand-intro-inner{
+  width:90%;
+  max-width:760px;
+  text-align:center;
+}
+
+.brand-intro-logo{
+  font-family:Georgia,serif;
+  font-size:84px;
+  font-size:clamp(48px,8vw,110px);
+  font-weight:400;
+  line-height:1.2;
+  letter-spacing:-.035em;
+  color:#d5ad83;
+  margin:0;
+}
+
+.brand-intro-subtitle{
+  font-family:Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:.24em;
+  line-height:1.8;
+  color:#b8b9ad;
+  margin-top:22px;
+}
+
+.brand-intro-line{
+  width:120px;
+  height:1px;
+  background:#d5ad83;
+  margin:30px auto 0;
+  -webkit-transform-origin:center;
+  transform-origin:center;
+}
+
+/* =========================
+   HERO MASK REVEAL
+========================= */
+
+.hero-mask{
+  display:block;
+  overflow:hidden;
+  padding-bottom:.12em;
+  margin-bottom:-.12em;
+}
+
+.hero-mask-text{
+  display:block;
+}
+
 /* CSS Grid Fallback */
 
 @supports not (display:grid){
+
   .cards,.cols,.gallery,.timeline{
     display:block;
   }
@@ -215,30 +279,64 @@ nav a:focus-visible::after{
 /* Responsive Layout */
 
 @media screen and (max-width:720px){
+
   .cards,.cols{grid-template-columns:1fr}
   .hero{padding:65px 0}
   section{padding:50px 0;scroll-margin-top:120px}
   nav div{gap:12px;font-size:13px}
   .timeline{grid-template-columns:90px minmax(0,1fr)}
-  h1{font-size:44px;font-size:clamp(44px,7vw,96px)}
-  h2{font-size:32px;font-size:clamp(32px,4vw,54px)}
+
+  h1{
+    font-size:44px;
+    font-size:clamp(44px,7vw,96px);
+  }
+
+  h2{
+    font-size:32px;
+    font-size:clamp(32px,4vw,54px);
+  }
+
+  .brand-intro-subtitle{
+    font-size:10px;
+    letter-spacing:.15em;
+  }
 }
 
 @media screen and (max-width:480px){
+
   h1{font-size:36px}
   h2{font-size:30px}
   .panel{padding:20px}
   section{scroll-margin-top:150px}
+
+  .brand-intro-logo{
+    font-size:48px;
+  }
+
+  .brand-intro-subtitle{
+    font-size:9px;
+    letter-spacing:.1em;
+  }
 }
 
 /* Reduced Motion Accessibility */
 
 @media (prefers-reduced-motion:reduce){
+
   html{scroll-behavior:auto!important}
 
   *,*::before,*::after{
     animation:none!important;
     transition:none!important;
+  }
+
+  .brand-intro{
+    display:none!important;
+  }
+
+  .hero-mask-text{
+    transform:none!important;
+    opacity:1!important;
   }
 
   .card:hover img{
