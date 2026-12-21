@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -189,6 +188,28 @@
         transition-duration: 0.01ms !important;
       }
     }
+  
+/* Skills gallery — independent of animation.js */
+.uh-tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0;}
+.uh-tool {font:inherit;color:inherit;background:transparent;border:1px solid rgba(189,164,122,.35);border-radius:12px;padding:20px 8px;min-width:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .25s,border-color .25s;}
+.uh-tool:hover {transform:translateY(-3px);}
+.uh-tool[aria-pressed=true] {border-color:#d6bd91;background:rgba(189,164,122,.09);}
+.uh-tool:focus-visible,.uh-work a:focus-visible {outline:2px solid #d6bd91;outline-offset:4px;}
+.uh-tool img {width:48px;height:48px;object-fit:contain;}
+.uh-tool small {font-size:11px;opacity:.75;}
+.uh-detail {border-top:1px solid rgba(189,164,122,.35);padding-top:24px;}
+.uh-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0;}
+.uh-work {min-width:0;animation:uhReveal .45s ease both;}
+.uh-work img {display:block;width:100%;height:220px;object-fit:contain;background:rgba(128,128,128,.08);border-radius:8px;}
+.uh-work a {color:inherit;}
+.uh-work h4 {margin:12px 0 4px;}
+.uh-work p {font-size:13px;margin:4px 0;}
+.uh-missing {padding:16px;border:1px dashed rgba(189,164,122,.4);border-radius:8px;font-size:13px;}
+@keyframes uhReveal {from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:translateY(0)}}
+@media(min-width:1100px){.uh-tools{grid-template-columns:repeat(6,minmax(0,1fr));}}
+@media(max-width:600px){.uh-tools{grid-template-columns:repeat(2,minmax(0,1fr));}.uh-gallery{grid-template-columns:1fr;}}
+@media(prefers-reduced-motion:reduce){.uh-tool,.uh-work{animation:none!important;transition:none!important;}}
+
   </style>
 </head>
 
@@ -334,37 +355,24 @@
     <!-- Skills -->
 
     <section id="skills">
-
       <p class="eyebrow">03 / Skills</p>
       <h2>Tools &amp; Qualifications</h2>
-
-      <div class="cols">
-
-        <div class="panel">
-          <h3>Graphic</h3>
-          Photoshop<br>
-          Illustrator
-        </div>
-
-        <div class="panel">
-          <h3>Modeling</h3>
-          AutoCAD<br>
-          SketchUp
-        </div>
-
-        <div class="panel">
-          <h3>Visualization</h3>
-          Lumion<br>
-          D5 Render<br>
-          <span class="tag">Enscape — 학습 예정</span>
-        </div>
-
+      <p>사용 툴을 선택하여 관련 작업물을 확인할 수 있습니다.</p>
+      <div class="uh-tools" role="group" aria-label="사용 프로그램"><button type="button" class="uh-tool" data-tool="photoshop" aria-pressed="true" aria-controls="uh-gallery"><img src="assets/tools/photoshop.svg" alt="" width="48" height="48"><strong>Photoshop</strong><small>Graphic Design</small></button>
+<button type="button" class="uh-tool" data-tool="illustrator" aria-pressed="false" aria-controls="uh-gallery"><img src="assets/tools/illustrator.svg" alt="" width="48" height="48"><strong>Illustrator</strong><small>Graphic Design</small></button>
+<button type="button" class="uh-tool" data-tool="autocad" aria-pressed="false" aria-controls="uh-gallery"><img src="assets/tools/autocad.svg" alt="" width="48" height="48"><strong>AutoCAD</strong><small>Technical Drawing</small></button>
+<button type="button" class="uh-tool" data-tool="sketchup" aria-pressed="false" aria-controls="uh-gallery"><img src="assets/tools/sketchup.svg" alt="" width="48" height="48"><strong>SketchUp</strong><small>3D Modeling</small></button>
+<button type="button" class="uh-tool" data-tool="lumion" aria-pressed="false" aria-controls="uh-gallery"><img src="assets/tools/lumion.svg" alt="" width="48" height="48"><strong>Lumion</strong><small>Visualization</small></button>
+<button type="button" class="uh-tool" data-tool="d5render" aria-pressed="false" aria-controls="uh-gallery"><img src="assets/tools/d5render.svg" alt="" width="48" height="48"><strong>D5 Render</strong><small>Visualization</small></button></div>
+      <div class="uh-detail">
+        <p class="eyebrow" id="uh-category">GRAPHIC DESIGN</p>
+        <h3 id="uh-name">Photoshop</h3>
+        <p id="uh-description">이미지 보정 및 그래픽 편집</p>
+        <div class="uh-gallery" id="uh-gallery" aria-live="polite"></div>
+        <noscript>작업물 필터를 이용하려면 JavaScript를 활성화해 주세요. <a href="#work">프로젝트 보기</a></noscript>
       </div>
-
-      <p style="margin-top: 24px">
-        포토샵 1급 · 지능형홈 관리사
-      </p>
-
+      <p><span class="tag">Enscape — 학습 예정</span></p>
+      <p style="margin-top: 24px">포토샵 1급 · 지능형홈 관리사</p>
     </section>
 
     <!-- Experience -->
@@ -490,5 +498,167 @@
 
 <script defer src="animation.js?v=3"></script>
 
+<script>
+(function(){
+function init(){
+var root=document.getElementById('skills');
+var gallery=document.getElementById('uh-gallery');
+if(!root||!gallery)return;
+var info={
+  "photoshop": {
+    "name": "Photoshop",
+    "category": "Graphic Design",
+    "description": "이미지 보정 및 그래픽 편집",
+    "kind": "panel"
+  },
+  "illustrator": {
+    "name": "Illustrator",
+    "category": "Graphic Design",
+    "description": "판넬 및 다이어그램 구성",
+    "kind": "panel"
+  },
+  "autocad": {
+    "name": "AutoCAD",
+    "category": "Technical Drawing",
+    "description": "공간 설계 및 도면 작성",
+    "kind": "plan"
+  },
+  "sketchup": {
+    "name": "SketchUp",
+    "category": "3D Modeling",
+    "description": "공간의 입체적 구현",
+    "kind": "model"
+  },
+  "lumion": {
+    "name": "Lumion",
+    "category": "Visualization",
+    "description": "공간의 환경 및 분위기 표현",
+    "kind": "lumion"
+  },
+  "d5render": {
+    "name": "D5 Render",
+    "category": "Visualization",
+    "description": "조명 및 재질을 활용한 공간 시각화",
+    "kind": "d5"
+  }
+};
+// 실제 사용 툴과 이미지 경로에 맞게 수정하세요.
+var works=[
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "image": "assets/works/cha-panel.jpg",
+    "tools": [
+      "photoshop",
+      "illustrator"
+    ],
+    "label": "판넬"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "image": "assets/works/cha-plan.jpg",
+    "tools": [
+      "autocad"
+    ],
+    "label": "설계 도면"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "image": "assets/works/cha-model.jpg",
+    "tools": [
+      "sketchup"
+    ],
+    "label": "3D 모델링"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "image": "assets/works/royal-panel.jpg",
+    "tools": [
+      "photoshop",
+      "illustrator"
+    ],
+    "label": "판넬"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "image": "assets/works/royal-plan.jpg",
+    "tools": [
+      "autocad"
+    ],
+    "label": "설계 도면"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "image": "assets/works/royal-model.jpg",
+    "tools": [
+      "sketchup"
+    ],
+    "label": "3D 모델링"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "image": "assets/works/star-panel.jpg",
+    "tools": [
+      "photoshop",
+      "illustrator"
+    ],
+    "label": "판넬"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "image": "assets/works/star-plan.jpg",
+    "tools": [
+      "autocad"
+    ],
+    "label": "설계 도면"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "image": "assets/works/star-model.jpg",
+    "tools": [
+      "sketchup"
+    ],
+    "label": "3D 모델링"
+  }
+];
+// Lumion / D5 Render: 실제 사용한 프로젝트만 등록하세요.
+// 예: works.push({title:'프로젝트명',project:'royal',image:'assets/works/royal-d5.jpg',tools:['d5render'],label:'렌더링'});
+var buttons=root.querySelectorAll('.uh-tool');
+function render(key){
+var item=info[key]; if(!item)return;
+document.getElementById('uh-category').textContent=item.category.toUpperCase();
+document.getElementById('uh-name').textContent=item.name;
+document.getElementById('uh-description').textContent=item.description;
+gallery.textContent='';
+Array.prototype.forEach.call(buttons,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tool')===key));});
+var count=0;
+works.forEach(function(w){
+if(w.tools.indexOf(key)<0)return;
+var card=document.createElement('article');card.className='uh-work';card.style.animationDelay=(count++*.08)+'s';
+var link=document.createElement('a');link.href=w.image;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',w.title+' 이미지 원본 보기 (새 탭)');
+var img=document.createElement('img');img.alt=w.title+' '+w.label;img.loading='lazy';
+img.onerror=function(){var msg=document.createElement('div');msg.className='uh-missing';msg.textContent='작업물 이미지 준비 중';if(link.parentNode)link.parentNode.replaceChild(msg,link);};
+link.appendChild(img);card.appendChild(link);
+var h=document.createElement('h4');h.textContent=w.title;card.appendChild(h);
+var p=document.createElement('p');p.textContent=w.label;card.appendChild(p);
+var project=document.createElement('a');project.href=w.project+'.html';project.textContent='View project ↗';card.appendChild(project);
+gallery.appendChild(card);img.src=w.image;
+});
+if(!count){var p=document.createElement('p');p.textContent='관련 작업물을 준비 중입니다.';gallery.appendChild(p);}
+}
+Array.prototype.forEach.call(buttons,function(b){b.addEventListener('click',function(){render(b.getAttribute('data-tool'));});var img=b.querySelector('img');function hideMissing(){img.style.visibility='hidden';}img.addEventListener('error',hideMissing);if(img.complete&&!img.naturalWidth)hideMissing();});
+render('photoshop');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body>
 </html>
