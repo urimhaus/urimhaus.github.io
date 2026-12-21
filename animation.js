@@ -1,18 +1,14 @@
 
-/* URIMHAUS — Brand Intro & GSAP Motion Design */
+/* URIMHAUS — Native Motion Design V3 */
+/* No GSAP / No CDN / Vanilla JavaScript */
 
 (function () {
-
   "use strict";
 
-  function initMotion() {
+  function init() {
 
-    // 중복 실행 및 라이브러리 로딩 오류 방지
-    if (window.urimhausMotionInitialized) return;
-    if (!window.gsap || !window.ScrollTrigger) return;
-
-    var gsap = window.gsap;
-    var ScrollTrigger = window.ScrollTrigger;
+    if (window.urimhausNativeMotion) return;
+    window.urimhausNativeMotion = true;
 
     var motionQuery = window.matchMedia
       ? window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -20,486 +16,464 @@
 
     if (motionQuery && motionQuery.matches) return;
 
-    window.urimhausMotionInitialized = true;
-
-    var context = gsap.context(function () {});
     var intro = null;
+    var observer = null;
     var progress = null;
-    var introTimer = null;
-    var resizeTimer = null;
+    var timer = null;
     var active = true;
-
     var title = document.querySelector(".hero h1");
-    var originalTitle = title ? title.innerHTML : null;
-    var originalLabel = title ? title.getAttribute("aria-label") : null;
+    var originalTitle = title ? title.innerHTML : "";
+    var hero = document.querySelector(".hero");
+    var sessionKey = "urimhaus-native-intro-v3";
 
-    var sessionKey = "urimhaus-brand-intro-v1";
+    /* 01. Animation CSS */
 
-    // 01. 브랜드 인트로 실행 여부
+    var style = document.createElement("style");
 
-    function shouldShowIntro() {
+    style.textContent = [
 
-      if (!title) return false;
+      ".uh-intro{",
+      "position:fixed;",
+      "top:0;right:0;bottom:0;left:0;",
+      "z-index:9999;",
+      "background:#181a18;",
+      "display:flex;",
+      "align-items:center;",
+      "justify-content:center;",
+      "text-align:center;",
+      "pointer-events:none;",
+      "-webkit-animation:uhCurtain .9s cubic-bezier(.76,0,.24,1) 1.5s both;",
+      "animation:uhCurtain .9s cubic-bezier(.76,0,.24,1) 1.5s both;",
+      "}",
 
-      // 상세 섹션으로 직접 접속하는 경우 인트로 생략
+      ".uh-intro-inner{width:90%;max-width:760px;}",
+
+      ".uh-logo{",
+      "font-family:Georgia,serif;",
+      "font-size:64px;",
+      "font-size:clamp(48px,8vw,110px);",
+      "font-weight:400;",
+      "line-height:1.2;",
+      "letter-spacing:-.035em;",
+      "color:#d5ad83;",
+      "animation:uhFade .9s ease both;",
+      "}",
+
+      ".uh-subtitle{",
+      "font-size:11px;",
+      "letter-spacing:.24em;",
+      "line-height:1.8;",
+      "color:#b8b9ad;",
+      "margin-top:22px;",
+      "animation:uhFade .65s ease .25s both;",
+      "}",
+
+      ".uh-line{",
+      "width:120px;height:1px;",
+      "background:#d5ad83;",
+      "margin:30px auto 0;",
+      "transform-origin:center;",
+      "animation:uhLine .7s ease .2s both;",
+      "}",
+
+      ".uh-mask{",
+      "display:block;",
+      "overflow:hidden;",
+      "padding-bottom:.12em;",
+      "margin-bottom:-.12em;",
+      "}",
+
+      ".uh-mask-text{display:block;}",
+
+      ".uh-first .uh-mask-text{",
+      "animation:uhMask .95s cubic-bezier(.16,1,.3,1) 2.4s both;",
+      "}",
+
+      ".uh-first .uh-mask:nth-child(2) .uh-mask-text{",
+      "animation-delay:2.55s;",
+      "}",
+
+      ".uh-return .uh-mask-text{",
+      "animation:uhMask .95s cubic-bezier(.16,1,.3,1) .15s both;",
+      "}",
+
+      ".uh-return .uh-mask:nth-child(2) .uh-mask-text{",
+      "animation-delay:.3s;",
+      "}",
+
+      ".uh-first .eyebrow{animation:uhFade .6s ease 2s both;}",
+      ".uh-first p:not(.eyebrow){animation:uhFade .6s ease 2.75s both;}",
+      ".uh-first .link{animation:uhFade .6s ease 2.9s both;}",
+
+      ".uh-return .eyebrow{animation:uhFade .6s ease both;}",
+      ".uh-return p:not(.eyebrow){animation:uhFade .6s ease .65s both;}",
+      ".uh-return .link{animation:uhFade .6s ease .8s both;}",
+
+      ".uh-visible{",
+      "animation-name:uhFade;",
+      "animation-duration:.85s;",
+      "animation-timing-function:cubic-bezier(.16,1,.3,1);",
+      "animation-fill-mode:both;",
+      "}",
+
+      ".uh-progress{",
+      "position:fixed;",
+      "top:0;left:0;",
+      "width:100%;height:2px;",
+      "background:#d5ad83;",
+      "transform:scaleX(0);",
+      "transform-origin:left;",
+      "z-index:1000;",
+      "pointer-events:none;",
+      "}",
+
+      "@-webkit-keyframes uhCurtain{",
+      "from{-webkit-transform:translateY(0);}",
+      "to{-webkit-transform:translateY(-101%);visibility:hidden;}",
+      "}",
+
+      "@keyframes uhCurtain{",
+      "from{transform:translateY(0);}",
+      "to{transform:translateY(-101%);visibility:hidden;}",
+      "}",
+
+      "@keyframes uhMask{",
+      "from{transform:translateY(115%);}",
+      "to{transform:translateY(0);}",
+      "}",
+
+      "@keyframes uhFade{",
+      "from{opacity:0;transform:translateY(22px);}",
+      "to{opacity:1;transform:translateY(0);}",
+      "}",
+
+      "@keyframes uhLine{",
+      "from{transform:scaleX(0);}",
+      "to{transform:scaleX(1);}",
+      "}",
+
+      "@media(max-width:600px){",
+      ".uh-logo{font-size:48px;}",
+      ".uh-subtitle{font-size:9px;letter-spacing:.12em;}",
+      "}",
+
+      "@media(prefers-reduced-motion:reduce){",
+      ".uh-intro,.uh-progress{display:none!important;}",
+      ".uh-mask-text,.uh-visible,",
+      ".uh-first *,.uh-return *{",
+      "animation:none!important;",
+      "opacity:1!important;",
+      "transform:none!important;",
+      "}",
+      "}"
+
+    ].join("\n");
+
+    document.head.appendChild(style);
+
+    /* 02. Session Storage */
+
+    function isFirstVisit() {
+
       if (window.location.hash) return false;
 
       try {
         return sessionStorage.getItem(sessionKey) !== "seen";
       } catch (error) {
-        // 저장소를 사용할 수 없는 환경에서는 생략
         return false;
       }
     }
 
-    function rememberIntro() {
+    function saveVisit() {
       try {
         sessionStorage.setItem(sessionKey, "seen");
       } catch (error) {}
     }
 
-    // 02. 브랜드 인트로 생성
-
-    function createIntro() {
-
-      intro = document.createElement("div");
-      intro.className = "brand-intro";
-      intro.setAttribute("aria-hidden", "true");
-
-      intro.innerHTML =
-        '<div class="brand-intro-inner">' +
-          '<div class="brand-intro-logo">urimhaus</div>' +
-          '<div class="brand-intro-subtitle">' +
-            'SPATIAL DESIGN / VMD / TECHNOLOGY' +
-          '</div>' +
-          '<div class="brand-intro-line"></div>' +
-        '</div>';
-
-      document.body.appendChild(intro);
-
-      return intro;
-    }
+    /* 03. Remove Intro */
 
     function removeIntro() {
-
-      clearTimeout(introTimer);
 
       if (intro && intro.parentNode) {
         intro.parentNode.removeChild(intro);
       }
 
       intro = null;
+      clearTimeout(timer);
     }
 
-    // 03. 메인 타이틀 마스크 구조 생성
+    /* 04. Brand Intro */
 
-    function createTitleMask() {
+    function createIntro() {
 
-      if (!title) return [];
+      intro = document.createElement("div");
+      intro.className = "uh-intro";
+      intro.setAttribute("aria-hidden", "true");
+
+      intro.innerHTML =
+        '<div class="uh-intro-inner">' +
+          '<div class="uh-logo">urimhaus</div>' +
+          '<div class="uh-subtitle">' +
+            'SPATIAL DESIGN / VMD / TECHNOLOGY' +
+          '</div>' +
+          '<div class="uh-line"></div>' +
+        '</div>';
+
+      document.body.appendChild(intro);
+
+      intro.addEventListener("animationend", function (event) {
+
+        if (event.target === intro &&
+            event.animationName === "uhCurtain") {
+
+          removeIntro();
+        }
+      });
+
+      // 오류 발생 시에도 인트로 강제 제거
+      timer = setTimeout(removeIntro, 3500);
+
+      saveVisit();
+    }
+
+    /* 05. Hero Mask Reveal */
+
+    function createMask() {
+
+      if (!title) return;
 
       var lines = originalTitle.split(/<br\s*\/?>/i);
-
-      var plainText = title.textContent || "";
-      title.setAttribute("aria-label", plainText.trim());
 
       title.innerHTML = "";
 
       lines.forEach(function (line) {
 
         var mask = document.createElement("span");
-        mask.className = "hero-mask";
+        mask.className = "uh-mask";
 
         var text = document.createElement("span");
-        text.className = "hero-mask-text";
+        text.className = "uh-mask-text";
         text.innerHTML = line.trim();
 
         mask.appendChild(text);
         title.appendChild(mask);
-
       });
-
-      return title.querySelectorAll(".hero-mask-text");
     }
 
-    // 04. 오류 발생 시 원래 콘텐츠 복구
+    /* 06. Restore Hero */
 
-    function restoreContent() {
+    function restoreHero() {
 
-      if (!active) return;
+      removeIntro();
+
+      if (hero) {
+        hero.classList.remove("uh-first");
+        hero.classList.remove("uh-return");
+      }
+
+      if (title) {
+        title.innerHTML = originalTitle;
+      }
+    }
+
+    /* 07. Scroll Reveal */
+
+    function setupScrollReveal() {
+
+      // 미지원 브라우저에서는 콘텐츠 그대로 표시
+      if (!("IntersectionObserver" in window)) return;
+
+      observer = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+          if (!active || !entry.isIntersecting) return;
+
+          entry.target.classList.add("uh-visible");
+
+          observer.unobserve(entry.target);
+        });
+
+      }, {
+        root: null,
+        rootMargin: "0px 0px -5% 0px",
+        threshold: 0
+      });
+
+      var selectors = [
+        "#work > .eyebrow",
+        "#work > h2",
+        "#work .card",
+        "#about > .eyebrow",
+        "#about > h2",
+        "#about > p:not(.eyebrow)",
+        "#about .panel",
+        "#skills > .eyebrow",
+        "#skills > h2",
+        "#skills .panel",
+        "#experience > .eyebrow",
+        "#experience > h2",
+        ".resume-group .eyebrow",
+        ".resume-group .award-line",
+        ".resume-group .timeline",
+        ".lead-grid > div",
+        "#contact > .eyebrow",
+        "#contact > h2",
+        "#contact > p:not(.eyebrow)",
+        "#contact .contact-grid > div"
+      ];
+
+      selectors.forEach(function (selector) {
+
+        var elements = document.querySelectorAll(selector);
+
+        Array.prototype.forEach.call(
+          elements,
+          function (element) {
+
+            observer.observe(element);
+
+          }
+        );
+      });
+    }
+
+    /* 08. Scroll Progress */
+
+    function updateProgress() {
+
+      if (!active || !progress) return;
+
+      var root = document.documentElement;
+      var body = document.body;
+
+      var scrollTop =
+        window.pageYOffset ||
+        root.scrollTop ||
+        body.scrollTop ||
+        0;
+
+      var totalHeight =
+        Math.max(root.scrollHeight, body.scrollHeight) -
+        root.clientHeight;
+
+      var ratio = totalHeight > 0
+        ? scrollTop / totalHeight
+        : 0;
+
+      ratio = Math.max(0, Math.min(1, ratio));
+
+      progress.style.transform =
+        "scaleX(" + ratio + ")";
+
+      progress.style.webkitTransform =
+        "scaleX(" + ratio + ")";
+    }
+
+    function setupProgress() {
+
+      progress = document.createElement("div");
+      progress.className = "uh-progress";
+      progress.setAttribute("aria-hidden", "true");
+
+      document.body.appendChild(progress);
+
+      window.addEventListener("scroll", updateProgress);
+      window.addEventListener("resize", updateProgress);
+      window.addEventListener("load", updateProgress);
+      window.addEventListener("pageshow", updateProgress);
+
+      updateProgress();
+    }
+
+    /* 09. Error Recovery */
+
+    function stopMotion() {
 
       active = false;
 
-      clearTimeout(introTimer);
-      clearTimeout(resizeTimer);
+      restoreHero();
 
-      try {
-        context.revert();
-      } catch (error) {}
+      if (observer) observer.disconnect();
 
-      removeIntro();
+      var elements =
+        document.querySelectorAll(".uh-visible");
+
+      Array.prototype.forEach.call(
+        elements,
+        function (element) {
+          element.classList.remove("uh-visible");
+        }
+      );
 
       if (progress && progress.parentNode) {
         progress.parentNode.removeChild(progress);
       }
 
-      if (title && originalTitle !== null) {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener("load", updateProgress);
+      window.removeEventListener("pageshow", updateProgress);
 
-        title.innerHTML = originalTitle;
-
-        if (originalLabel === null) {
-          title.removeAttribute("aria-label");
-        } else {
-          title.setAttribute("aria-label", originalLabel);
-        }
+      if (style.parentNode) {
+        style.parentNode.removeChild(style);
       }
     }
 
-    // 05. 화면 및 스크롤 위치 재계산
-
-    function refreshMotion() {
-
-      if (!active) return;
-
-      try {
-        ScrollTrigger.refresh();
-      } catch (error) {
-        restoreContent();
-      }
-    }
+    /* 10. Initialize */
 
     try {
 
-      gsap.registerPlugin(ScrollTrigger);
+      if (hero && title) {
 
-      context.add(function () {
+        var firstVisit = isFirstVisit();
 
-        // 06. 메인 화면 애니메이션
+        createMask();
 
-        if (title) {
+        if (firstVisit) {
 
-          var maskText = createTitleMask();
-          var showIntro = shouldShowIntro();
+          hero.classList.add("uh-first");
+          createIntro();
 
-          var heroTimeline = gsap.timeline({
-            defaults: {
-              ease: "power3.out"
-            },
-            onComplete: function () {
-              removeIntro();
-              refreshMotion();
-            }
-          });
+        } else {
 
-          // 초기 상태 설정
+          hero.classList.add("uh-return");
 
-          gsap.set(maskText, {
-            yPercent: 115
-          });
-
-          gsap.set(
-            ".hero .eyebrow, .hero p:not(.eyebrow), .hero .link",
-            {
-              opacity: 0,
-              y: 16
-            }
-          );
-
-          if (showIntro) {
-
-            createIntro();
-            rememberIntro();
-
-            var logo = intro.querySelector(".brand-intro-logo");
-            var subtitle = intro.querySelector(".brand-intro-subtitle");
-            var line = intro.querySelector(".brand-intro-line");
-
-            // 인트로가 화면을 계속 가리는 오류 방지
-            introTimer = setTimeout(function () {
-              restoreContent();
-            }, 5500);
-
-            // 0.0–0.9초: 브랜드 등장
-
-            heroTimeline
-              .fromTo(logo,
-                {
-                  opacity: 0,
-                  y: 20
-                },
-                {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.9
-                },
-                0
-              )
-
-              .fromTo(subtitle,
-                {
-                  opacity: 0,
-                  y: 10
-                },
-                {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.65
-                },
-                0.25
-              )
-
-              .fromTo(line,
-                {
-                  scaleX: 0
-                },
-                {
-                  scaleX: 1,
-                  duration: 0.7
-                },
-                0.2
-              )
-
-              // 1.5–2.4초: 화면이 위로 열림
-
-              .to(intro, {
-                yPercent: -101,
-                duration: 0.9,
-                ease: "power4.inOut",
-                onComplete: removeIntro
-              }, 1.5)
-
-              // 메인 화면 상단 설명 등장
-
-              .to(".hero .eyebrow", {
-                opacity: 1,
-                y: 0,
-                duration: 0.6
-              }, 2.0)
-
-              // 2.4–3.5초: 타이틀 마스크 리비얼
-
-              .to(maskText, {
-                yPercent: 0,
-                duration: 0.95,
-                stagger: 0.15,
-                ease: "power4.out"
-              }, 2.4)
-
-              // 하단 설명 및 링크 등장
-
-              .to(".hero p:not(.eyebrow)", {
-                opacity: 1,
-                y: 0,
-                duration: 0.6
-              }, 2.75)
-
-              .to(".hero .link", {
-                opacity: 1,
-                y: 0,
-                duration: 0.6
-              }, 2.9);
-
-          } else {
-
-            // 재방문 시 브랜드 인트로 생략
-            // 메인 타이틀 마스킹만 실행
-
-            heroTimeline
-              .to(".hero .eyebrow", {
-                opacity: 1,
-                y: 0,
-                duration: 0.6
-              }, 0)
-
-              .to(maskText, {
-                yPercent: 0,
-                duration: 0.95,
-                stagger: 0.15,
-                ease: "power4.out"
-              }, 0.15)
-
-              .to(".hero p:not(.eyebrow)", {
-                opacity: 1,
-                y: 0,
-                duration: 0.6
-              }, 0.65)
-
-              .to(".hero .link", {
-                opacity: 1,
-                y: 0,
-                duration: 0.6
-              }, 0.8);
-          }
         }
 
-        // 07. 기존 스크롤 등장 효과
-
-        function reveal(selector, trigger) {
-
-          var elements = document.querySelectorAll(selector);
-          var triggerElement = document.querySelector(trigger);
-
-          if (!elements.length || !triggerElement) return;
-
-          gsap.from(elements, {
-
-            opacity: 0,
-            y: 28,
-            duration: 0.85,
-            stagger: 0.12,
-            ease: "power3.out",
-
-            scrollTrigger: {
-              trigger: triggerElement,
-              start: "top 90%",
-              once: true
-            }
-          });
-        }
-
-        // Selected Projects
-
-        reveal(
-          "#work > .eyebrow, #work > h2",
-          "#work"
+        // 애니메이션 완료 후 원본 제목 구조 복구
+        setTimeout(
+          restoreHero,
+          firstVisit ? 3500 : 1400
         );
+      }
 
-        reveal(
-          "#work .card",
-          "#work .cards"
-        );
+      setupScrollReveal();
+      setupProgress();
 
-        // About
+      // 키보드 탐색 시 인트로 생략
+      document.addEventListener("focusin", function () {
 
-        reveal(
-          "#about > .eyebrow, #about > h2, #about > p:not(.eyebrow)",
-          "#about"
-        );
-
-        reveal(
-          "#about .panel",
-          "#about .cols"
-        );
-
-        // Skills
-
-        reveal(
-          "#skills > .eyebrow, #skills > h2",
-          "#skills"
-        );
-
-        reveal(
-          "#skills .panel",
-          "#skills .cols"
-        );
-
-        // Experience & Achievements
-
-        reveal(
-          "#experience > .eyebrow, #experience > h2",
-          "#experience"
-        );
-
-        var groups = document.querySelectorAll(".resume-group");
-
-        Array.prototype.forEach.call(groups, function (group) {
-
-          var elements = group.querySelectorAll(
-            ".eyebrow, .award-line, .timeline, .lead-grid > div"
-          );
-
-          if (!elements.length) return;
-
-          gsap.from(elements, {
-
-            opacity: 0,
-            y: 22,
-            duration: 0.75,
-            stagger: 0.1,
-            ease: "power3.out",
-
-            scrollTrigger: {
-              trigger: group,
-              start: "top 90%",
-              once: true
-            }
-          });
-        });
-
-        // Contact
-
-        reveal(
-          "#contact > .eyebrow, #contact > h2, #contact > p:not(.eyebrow)",
-          "#contact"
-        );
-
-        reveal(
-          "#contact .contact-grid > div",
-          "#contact .contact-grid"
-        );
-
-        // 08. 스크롤 진행 표시 바
-
-        progress = document.createElement("div");
-        progress.className = "scroll-progress";
-        progress.setAttribute("aria-hidden", "true");
-
-        document.body.appendChild(progress);
-
-        gsap.to(progress, {
-
-          scaleX: 1,
-          ease: "none",
-
-          scrollTrigger: {
-            start: 0,
-            end: "max",
-            scrub: true
-          }
-        });
+        if (intro) restoreHero();
 
       });
 
-      // 09. 이미지 로딩 대응
+      // 다른 탭으로 이동할 경우 인트로 해제
+      document.addEventListener("visibilitychange", function () {
 
-      if (document.readyState === "complete") {
-        refreshMotion();
-      } else {
-        window.addEventListener("load", refreshMotion);
-      }
+        if (document.hidden && intro) {
+          restoreHero();
+        }
 
-      // 10. 폰트 로딩 대응
+      });
 
-      if (document.fonts && document.fonts.ready) {
-
-        document.fonts.ready.then(
-          refreshMotion,
-          function () {}
-        );
-      }
-
-      // 11. 화면 크기 변경 대응
-
-      function handleResize() {
-
-        if (!active) return;
-
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(refreshMotion, 250);
-      }
-
-      window.addEventListener("resize", handleResize);
-      window.addEventListener("orientationchange", handleResize);
-      window.addEventListener("pageshow", refreshMotion);
-
-      // 12. 모션 감소 설정 대응
-
+      // 모션 감소 설정 변경 대응
       if (motionQuery) {
 
         var handleMotionChange = function (event) {
 
-          if (event.matches) {
-            restoreContent();
-          }
+          if (event.matches) stopMotion();
+
         };
 
         if (motionQuery.addEventListener) {
@@ -512,45 +486,28 @@
         } else if (motionQuery.addListener) {
 
           motionQuery.addListener(handleMotionChange);
+
         }
       }
 
-      // 키보드 탐색 시 인트로 즉시 해제
-
-      document.addEventListener("focusin", function () {
-        if (intro) restoreContent();
-      });
-
-      // 화면이 백그라운드로 전환되면 인트로 해제
-
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden && intro) restoreContent();
-      });
-
-      refreshMotion();
-
     } catch (error) {
 
-      restoreContent();
+      stopMotion();
 
-      if (window.console && console.warn) {
-        console.warn("URIMHAUS motion initialization failed:", error);
+      if (window.console && window.console.warn) {
+        console.warn("URIMHAUS Motion:", error);
       }
     }
   }
 
-  // 문서 로딩 상태에 따른 실행
-
   if (document.readyState === "loading") {
 
-    document.addEventListener(
-      "DOMContentLoaded",
-      initMotion
-    );
+    document.addEventListener("DOMContentLoaded", init);
 
   } else {
 
-    initMotion();
+    init();
+
   }
 
 })();
