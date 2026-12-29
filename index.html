@@ -576,54 +576,24 @@ var works=[
     "title": "遮解; 차해",
     "project": "cha",
     "tools": [
-      "photoshop"
-    ],
-    "label": "원본 그래픽 자료 1",
-    "image": "assets/cha-original/page-1.webp"
-  },
-  {
-    "title": "遮解; 차해",
-    "project": "cha",
-    "tools": [
-      "photoshop"
-    ],
-    "label": "원본 그래픽 자료 2",
-    "image": "assets/cha-original/page-3.webp"
-  },
-  {
-    "title": "遮解; 차해",
-    "project": "cha",
-    "tools": [
-      "photoshop"
-    ],
-    "label": "원본 그래픽 자료 3",
-    "image": "assets/cha-original/page-4.webp"
-  },
-  {
-    "title": "遮解; 차해",
-    "project": "cha",
-    "tools": [
       "illustrator"
     ],
-    "label": "원본 그래픽 자료 · 전체 8페이지",
-    "image": "assets/cha-original/page-1.webp",
-    "url": "cha-illustrator.html"
+    "label": "원본 판넬",
+    "image": "assets/cha-illustrator-panel.webp"
   },
   {
     "title": "왕실의 美",
     "project": "royal",
     "tools": [
-      "photoshop",
       "illustrator"
     ],
     "label": "판넬",
-    "image": "assets/royal-board.jpg"
+    "image": "assets/royal-illustrator-panel.webp"
   },
   {
     "title": "Beyond the Star",
     "project": "star",
     "tools": [
-      "photoshop",
       "illustrator"
     ],
     "label": "판넬",
@@ -774,7 +744,7 @@ var p=document.createElement('p');p.textContent=w.label;card.appendChild(p);
 var project=document.createElement('a');project.href=w.project+'.html';project.textContent='View project ↗';card.appendChild(project);
 gallery.appendChild(card);img.src=w.image;
 });
-if(!count){var p=document.createElement('p');p.textContent=key==='lumion'?'현재 공개된 관련 프로젝트가 없습니다.':'관련 작업물을 준비 중입니다.';gallery.appendChild(p);}
+if(!count&&key!=='photoshop'){var p=document.createElement('p');p.textContent=key==='lumion'?'현재 공개된 관련 프로젝트가 없습니다.':'관련 작업물을 준비 중입니다.';gallery.appendChild(p);}
 }
 Array.prototype.forEach.call(buttons,function(b){b.addEventListener('click',function(){render(b.getAttribute('data-tool'));});var img=b.querySelector('img');function hideMissing(){img.style.visibility='hidden';}img.addEventListener('error',hideMissing);if(img.complete&&!img.naturalWidth)hideMissing();});
 render('photoshop');
