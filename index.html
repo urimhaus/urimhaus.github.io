@@ -576,8 +576,7 @@ var works=[
     "title": "遮解; 차해",
     "project": "cha",
     "tools": [
-      "photoshop",
-      "illustrator"
+      "photoshop"
     ],
     "label": "원본 그래픽 자료 1",
     "image": "assets/cha-original/page-1.webp"
@@ -586,8 +585,7 @@ var works=[
     "title": "遮解; 차해",
     "project": "cha",
     "tools": [
-      "photoshop",
-      "illustrator"
+      "photoshop"
     ],
     "label": "원본 그래픽 자료 2",
     "image": "assets/cha-original/page-3.webp"
@@ -596,11 +594,20 @@ var works=[
     "title": "遮解; 차해",
     "project": "cha",
     "tools": [
-      "photoshop",
-      "illustrator"
+      "photoshop"
     ],
     "label": "원본 그래픽 자료 3",
     "image": "assets/cha-original/page-4.webp"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "illustrator"
+    ],
+    "label": "원본 그래픽 자료 · 전체 8페이지",
+    "image": "assets/cha-original/page-1.webp",
+    "url": "cha-illustrator.html"
   },
   {
     "title": "왕실의 美",
@@ -971,7 +978,7 @@ var count=0;
 works.forEach(function(w){
 if(w.tools.indexOf(key)<0)return;
 var card=document.createElement('article');card.className='uh-work';card.style.animationDelay=(count++*.08)+'s';
-var link=document.createElement('a');link.href=w.image;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',w.title+' 이미지 원본 보기 (새 탭)');
+var link=document.createElement('a');link.href=w.url||w.image;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',w.title+' 이미지 원본 보기 (새 탭)');
 var img=document.createElement('img');img.alt=w.title+' '+w.label;img.loading='lazy';
 img.onerror=function(){var msg=document.createElement('div');msg.className='uh-missing';msg.textContent='작업물 이미지 준비 중';if(link.parentNode)link.parentNode.replaceChild(msg,link);};
 link.appendChild(img);card.appendChild(link);
