@@ -378,7 +378,7 @@
 <button type="button" class="uh-tool" data-tool="autocad" aria-pressed="false" aria-controls="uh-gallery"><img src="assets/tools/autocad.svg" alt="" width="48" height="48"><strong>AutoCAD</strong><small>Technical Drawing</small></button>
 <button type="button" class="uh-tool" data-tool="sketchup" aria-pressed="false" aria-controls="uh-gallery"><img src="assets/tools/sketchup.svg" alt="" width="48" height="48"><strong>SketchUp</strong><small>3D Modeling</small></button>
 <button type="button" class="uh-tool" data-tool="lumion" aria-pressed="false" aria-controls="uh-gallery"><img src="assets/tools/lumion.png" alt="" width="48" height="48"><strong>Lumion</strong><small>Visualization</small></button>
-<button type="button" class="uh-tool" data-tool="d5render" aria-pressed="false" aria-controls="uh-gallery"><img src="assets/tools/d5render.png" alt="" width="48" height="48"><strong>D5 Render</strong><small>Visualization</small></button></div>
+<button type="button" class="uh-tool" data-tool="d5render" aria-pressed="false" aria-controls="uh-gallery"><img src="assets/tools/d5render.png" alt="" width="48" height="48"><strong>D5 Render</strong><small>Visualization</small></button><button type="button" class="uh-tool" data-tool="ai" aria-pressed="false" aria-controls="uh-gallery"><span aria-hidden="true" style="display:grid;place-items:center;width:48px;height:48px;font-size:24px">✦</span><strong>Generative AI</strong><small>AI Visualization</small></button></div>
       <div class="uh-detail">
         <p class="eyebrow" id="uh-category">GRAPHIC DESIGN</p>
         <h3 id="uh-name">Photoshop</h3>
@@ -575,90 +575,390 @@ var works=[
   {
     "title": "遮解; 차해",
     "project": "cha",
-    "image": "assets/works/cha-panel.jpg",
     "tools": [
       "photoshop",
       "illustrator"
     ],
-    "label": "판넬"
+    "label": "원본 그래픽 자료 1",
+    "image": "assets/cha-original/page-1.webp"
   },
   {
     "title": "遮解; 차해",
     "project": "cha",
-    "image": "assets/works/cha-plan.jpg",
     "tools": [
-      "autocad"
+      "photoshop",
+      "illustrator"
     ],
-    "label": "설계 도면"
+    "label": "원본 그래픽 자료 2",
+    "image": "assets/cha-original/page-3.webp"
   },
   {
     "title": "遮解; 차해",
     "project": "cha",
-    "image": "assets/works/cha-model.jpg",
-    "tools": [
-      "sketchup"
-    ],
-    "label": "3D 모델링"
-  },
-  {
-    "title": "왕실의 美",
-    "project": "royal",
-    "image": "assets/works/royal-panel.jpg",
     "tools": [
       "photoshop",
       "illustrator"
     ],
-    "label": "판넬"
+    "label": "원본 그래픽 자료 3",
+    "image": "assets/cha-original/page-4.webp"
   },
   {
     "title": "왕실의 美",
     "project": "royal",
-    "image": "assets/works/royal-plan.jpg",
-    "tools": [
-      "autocad"
-    ],
-    "label": "설계 도면"
-  },
-  {
-    "title": "왕실의 美",
-    "project": "royal",
-    "image": "assets/works/royal-model.jpg",
-    "tools": [
-      "sketchup"
-    ],
-    "label": "3D 모델링"
-  },
-  {
-    "title": "Beyond the Star",
-    "project": "star",
-    "image": "assets/works/star-panel.jpg",
     "tools": [
       "photoshop",
       "illustrator"
     ],
-    "label": "판넬"
+    "label": "판넬",
+    "image": "assets/royal-board.jpg"
   },
   {
     "title": "Beyond the Star",
     "project": "star",
-    "image": "assets/works/star-plan.jpg",
+    "tools": [
+      "photoshop",
+      "illustrator"
+    ],
+    "label": "판넬",
+    "image": "assets/star-board.jpg"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
     "tools": [
       "autocad"
     ],
-    "label": "설계 도면"
+    "label": "평면도 1",
+    "image": "assets/cha/plan1.png"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "autocad"
+    ],
+    "label": "평면도 2",
+    "image": "assets/cha/plan2.png"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "autocad"
+    ],
+    "label": "평면도 3",
+    "image": "assets/cha/plan3.png"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "autocad"
+    ],
+    "label": "평면도",
+    "image": "assets/royal-renewal/floor-detail.webp"
   },
   {
     "title": "Beyond the Star",
     "project": "star",
-    "image": "assets/works/star-model.jpg",
+    "tools": [
+      "autocad"
+    ],
+    "label": "평면도 1",
+    "image": "assets/star-renewal/plan1.webp"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "tools": [
+      "autocad"
+    ],
+    "label": "평면도 2",
+    "image": "assets/star-renewal/plan2.webp"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
     "tools": [
       "sketchup"
     ],
-    "label": "3D 모델링"
+    "label": "아이소매트릭 1",
+    "image": "assets/cha/iso1.webp"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "sketchup"
+    ],
+    "label": "아이소매트릭 2",
+    "image": "assets/cha/iso2.webp"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "sketchup"
+    ],
+    "label": "아이소매트릭 3",
+    "image": "assets/cha/iso3.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "sketchup"
+    ],
+    "label": "아이소매트릭",
+    "image": "assets/royal-renewal/iso.webp"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "lumion"
+    ],
+    "label": "공간 렌더링 1",
+    "image": "assets/cha-cover.jpg"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "lumion"
+    ],
+    "label": "공간 렌더링 2",
+    "image": "assets/cha/entry.webp"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "lumion"
+    ],
+    "label": "공간 렌더링 3",
+    "image": "assets/cha/bar.webp"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "lumion"
+    ],
+    "label": "공간 렌더링 4",
+    "image": "assets/cha/roof.webp"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "lumion"
+    ],
+    "label": "공간 렌더링 5",
+    "image": "assets/cha/smell.webp"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "lumion"
+    ],
+    "label": "공간 렌더링 6",
+    "image": "assets/cha/touch.webp"
+  },
+  {
+    "title": "遮解; 차해",
+    "project": "cha",
+    "tools": [
+      "lumion"
+    ],
+    "label": "공간 렌더링 7",
+    "image": "assets/cha/visual.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 1",
+    "image": "assets/royal-renewal/hero.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 2",
+    "image": "assets/royal-renewal/immersion.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 3",
+    "image": "assets/royal-renewal/puzzle.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 4",
+    "image": "assets/royal-renewal/search.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 5",
+    "image": "assets/royal-renewal/coloring.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 6",
+    "image": "assets/royal-renewal/discovery.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 7",
+    "image": "assets/royal-renewal/vanity.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 8",
+    "image": "assets/royal-renewal/custom.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 9",
+    "image": "assets/royal-renewal/lounge.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 10",
+    "image": "assets/royal-renewal/retail.webp"
+  },
+  {
+    "title": "왕실의 美",
+    "project": "royal",
+    "tools": [
+      "d5render"
+    ],
+    "label": "공간 렌더링 11",
+    "image": "assets/royal-renewal/display.webp"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "tools": [
+      "ai"
+    ],
+    "label": "AI 활용 공간 시각화 1",
+    "image": "assets/star-renewal/hero.webp"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "tools": [
+      "ai"
+    ],
+    "label": "AI 활용 공간 시각화 2",
+    "image": "assets/star-renewal/station.webp"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "tools": [
+      "ai"
+    ],
+    "label": "AI 활용 공간 시각화 3",
+    "image": "assets/star-renewal/waiting.webp"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "tools": [
+      "ai"
+    ],
+    "label": "AI 활용 공간 시각화 4",
+    "image": "assets/star-renewal/lounge.webp"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "tools": [
+      "ai"
+    ],
+    "label": "AI 활용 공간 시각화 5",
+    "image": "assets/star-renewal/prayer.webp"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "tools": [
+      "ai"
+    ],
+    "label": "AI 활용 공간 시각화 6",
+    "image": "assets/star-renewal/private.webp"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "tools": [
+      "ai"
+    ],
+    "label": "AI 활용 공간 시각화 7",
+    "image": "assets/star-renewal/public-memorial.webp"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "tools": [
+      "ai"
+    ],
+    "label": "AI 활용 공간 시각화 8",
+    "image": "assets/star-renewal/memory-room.webp"
+  },
+  {
+    "title": "Beyond the Star",
+    "project": "star",
+    "tools": [
+      "ai"
+    ],
+    "label": "AI 활용 공간 시각화 9",
+    "image": "assets/star-renewal/memory-hall.webp"
   }
 ];
 // Lumion / D5 Render: 실제 사용한 프로젝트만 등록하세요.
 // 예: works.push({title:'프로젝트명',project:'royal',image:'assets/works/royal-d5.jpg',tools:['d5render'],label:'렌더링'});
+info.ai={name:"Generative AI",category:"AI Visualization",description:"생성형 AI를 활용한 미래 공간 시각화"};
 var buttons=root.querySelectorAll('.uh-tool');
 function render(key){
 var item=info[key]; if(!item)return;
